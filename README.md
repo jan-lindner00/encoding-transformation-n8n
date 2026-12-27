@@ -1,4 +1,4 @@
-# Transformieren des Encodings einer csv-Datei von cp1252 to utf8 mit n8n
+# Transformieren des Encodings einer csv-Datei von cp1252 zu utf8 mit n8n
 
 Dieser Workflow dient als Anleitung, um eine auf einem Windows-Rechner in cp1252-Encoding gespeicherte csv-Datei in utf8-Encoding zu transformieren und sie anschließend auf einen Linux-Fedora Container per SSH zu kopieren.
 
