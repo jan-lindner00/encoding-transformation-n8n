@@ -43,7 +43,7 @@ docker compose exec fedora ls -la /files
 ## n8n-Workflow erstellen
 
 ### 1. n8n Service über Browser aufrufen:
-<mark>[http://localhost:5678/](http://localhost:5678/ "n8n im Browser öffnen")</mark>
+[http://localhost:5678/](http://localhost:5678/ "n8n im Browser öffnen")
 
 ### 2. Anmelden oder Konto erstellen:
 keine Erläterung
