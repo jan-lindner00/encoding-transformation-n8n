@@ -2,7 +2,7 @@
 
 Dieser Workflow dient als Anleitung, um eine auf einem Windows-Rechner in cp1252-Encoding gespeicherte csv-Datei in utf8-Encoding zu transformieren und sie anschließend auf einen Linux-Fedora Container per SSH zu kopieren.
 
-Bevor es los geht: Auf dem Windows-Rechner muss ein Verzeichnis C:/n8n_files existieren oder angelegt werden. Falls ein anderes Verzeichnis zum Ablegen der csv-Dateien genutzt werden soll, muss Zeile 41 in der compose.yaml angepasst werden. ( `- &lt;your-directory-here>:/files` )
+Bevor es los geht: Auf dem Windows-Rechner muss ein Verzeichnis `C:/n8n_files` existieren oder angelegt werden. Falls ein anderes Verzeichnis zum Ablegen der csv-Dateien genutzt werden soll, muss Zeile 41 in der compose.yaml angepasst werden. ( `- <your-directory-here>:/files` )
 
 ## Docker-Setup
 
@@ -43,7 +43,7 @@ docker compose exec fedora ls -la /files
 ## n8n-Workflow erstellen
 
 ### 1. n8n Service über Browser aufrufen:
-`[http://localhost:5678/](http://localhost:5678/ "n8n im Browser öffnen")`
+<mark>[http://localhost:5678/](http://localhost:5678/ "n8n im Browser öffnen")</mark>
 
 ### 2. Anmelden oder Konto erstellen:
 keine Erläterung
@@ -159,14 +159,14 @@ Bsp.:
 ![Node: Convert Base64 string to csv file](./assets/convert-base64-csv.png)
 
 ### 6. Node (Upload File via SSH):
-- This node uploads the utf8-encoded csv file via SSH to the Fedora Container and saves it under `/files/&lt;your-folder-name-here>`
+- This node uploads the utf8-encoded csv file via SSH to the Fedora Container and saves it under `/files/<your-folder-name-here>`
 - neue Node: `SSH > Upload a file` auswählen
 - Credential: `SSH Private Key` auswählen und konfigurieren (Bleistiftsymbol):
 
     - Host: `fedora`
     - Port: `22`
     - Username: `n8n`
-    - Private Key: `&lt;copy-your-private-key-here>` (Private Key in Zwischenablage kopieren; Befehl von oben nutzen)
+    - Private Key: `<copy-your-private-key-here>` (Private Key in Zwischenablage kopieren; Befehl von oben nutzen)
     - Passphrase: ` ` (empty)
 
 Bsp.:
@@ -189,6 +189,6 @@ Bsp.:
 
 - Eine cp1252-encoded csv-Datei unter C:\n8n_files auf dem Windows-Rechner ablegen oder eine existierende csv-Datei in dem Verzeichnis bearbeiten
 - Der Workflow startet nun automatisch
-- die Datei mit geändertem Encoding kann nun im Fedora Docker-Container unter `/files/&lt;your-folder-name-here>` betrachtet werden
+- die Datei mit geändertem Encoding kann nun im Fedora Docker-Container unter `/files/<your-folder-name-here>` betrachtet werden
 
 Viel Spaß beim Testen!
