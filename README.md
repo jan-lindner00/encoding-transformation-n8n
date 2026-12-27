@@ -40,6 +40,7 @@ docker compose exec fedora chown -R n8n:n8n /files
 ```shell
 docker compose exec fedora ls -la /files
 ```
+
 <br>
 
 ## n8n-Workflow erstellen
@@ -52,6 +53,7 @@ keine Erläterung
 
 ### 3. Worflow erstellen und bennenen:
 keine Erläuterung
+
 <br>
 
 ## n8n-Workflow
@@ -187,6 +189,7 @@ Bsp.:
 ### Workflow publishen
 - damit der Workflow automatisch startet, muss er zuerst veröffentlicht werden
 - ansonsten auf "Execute" klicken und testen
+
 <br>
 
 ## Testen des Workflows
