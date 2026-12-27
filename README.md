@@ -12,7 +12,7 @@ Bevor es los geht: Auf dem Windows-Rechner muss ein Verzeichnis `C:/n8n_files` e
 git clone https://github.com/jan-lindner00/encoding-transformation-n8n.git
 ```
 
-### 2. .env nach Beispiel der Beispiel der .env.example erstellen:
+### 2. .env nach Beispiel der .env.example erstellen:
 Werte anpassen 
 
 ### 3. SSH_Schlüssel erzeugen in Powershell:
