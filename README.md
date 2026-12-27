@@ -12,7 +12,10 @@ Bevor es los geht: Auf dem Windows-Rechner muss ein Verzeichnis `C:/n8n_files` e
 git clone https://github.com/jan-lindner00/encoding-transformation-n8n.git
 ```
 
-### 1. SSH_Schlüssel erzeugen in Powershell:
+### 2. .env nach Beispiel der Beispiel der .env.example erstellen:
+Werte anpassen 
+
+### 3. SSH_Schlüssel erzeugen in Powershell:
 ```shell
 ssh-keygen -t ed25519 -f fedora/n8n_key -C "n8n"
 ```
@@ -24,19 +27,19 @@ empty passphrase
 Get-Content fedora/n8n_key -Raw | Set-Clipboard
 ```
 
-### 2. Container bauen und starten:
+### 3. Container bauen und starten:
 ```shell
 docker compose up -d --build 
 ```
 oder `compose_up.bat` ausführen
 
 
-### 3. einmalig Rechte setzen (dafür muss der Container laufen):
+### 4. einmalig Rechte setzen (dafür muss der Container laufen):
 ```shell
 docker compose exec fedora chown -R n8n:n8n /files
 ```
 
-### 4. testen:
+### 5. testen:
 ```shell
 docker compose exec fedora ls -la /files
 ```
