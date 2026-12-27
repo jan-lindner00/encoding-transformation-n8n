@@ -2,7 +2,7 @@
 
 Dieser Workflow dient als Anleitung, um eine auf einem Windows-Rechner in cp1252-Encoding gespeicherte csv-Datei in utf8-Encoding zu transformieren und sie anschließend auf einen Linux-Fedora Container per SSH zu kopieren.
 
-Bevor es los geht: Auf dem Windows-Rechner muss ein Verzeichnis C:/n8n_files existieren oder angelegt werden. Falls ein anderes Verzeichnis zum Ablegen der csv-Dateien genutzt werden soll, muss Zeile 41 in der compose.yaml angepasst werden. ( <mark>- <your-directory-here>:/files</mark> )
+Bevor es los geht: Auf dem Windows-Rechner muss ein Verzeichnis C:/n8n_files existieren oder angelegt werden. Falls ein anderes Verzeichnis zum Ablegen der csv-Dateien genutzt werden soll, muss Zeile 41 in der compose.yaml angepasst werden. ( `- &lt;your-directory-here>:/files` )
 
 ## Docker-Setup
 
@@ -27,7 +27,7 @@ Get-Content fedora/n8n_key -Raw | Set-Clipboard
 ```shell
 docker compose up -d --build 
 ```
-oder <mark>compose_up.bat</mark> ausführen
+oder `compose_up.bat` ausführen
 
 
 ### 3. einmalig Rechte setzen (dafür muss der Container laufen):
@@ -43,7 +43,7 @@ docker compose exec fedora ls -la /files
 ## n8n-Workflow erstellen
 
 ### 1. n8n Service über Browser aufrufen:
-<mark>[http://localhost:5678/](http://localhost:5678/ "n8n im Browser öffnen")</mark>
+`[http://localhost:5678/](http://localhost:5678/ "n8n im Browser öffnen")`
 
 ### 2. Anmelden oder Konto erstellen:
 keine Erläterung
@@ -57,22 +57,22 @@ keine Erläuterung
 
 ### 1. Node (Local File Trigger):
 - Auslöser des Workflows
-- Unter Triggern <mark>Local File</mark> auswählen
-- anschließend <mark>changes involving a specific folder</mark> auswählen
-- folder to watch: <mark>/files</mark>
-- Aktionen, bei denen der Workflow ausgelöst werden soll, auswählen (z.B. <mark>File added</mark>, <mark>File changed</mark>)
-- unter Optionen: <mark>Await Write Finish</mark> und <mark>Use Polling</mark> aktivieren
-- optional: <mark>max. folder-depth</mark> festlegen
+- Unter Triggern `Local File` auswählen
+- anschließend `changes involving a specific folder` auswählen
+- folder to watch: `/files`
+- Aktionen, bei denen der Workflow ausgelöst werden soll, auswählen (z.B. `File added`, `File changed`)
+- unter Optionen: `Await Write Finish` und `Use Polling` aktivieren
+- optional: `max. folder-depth` festlegen
 
 Bsp.:
 
 ![Trigger-Konfiguration](./assets/trigger.png)
 
 ### 2. Node (Read/Write File from Disk):
-- neue Node erstellen, <mark>Read/Write File from Disk</mark> auswählen
-- Operation: <mark>Read File from Disk</mark>
-- File(s) Selectors: <mark>/files/*.csv</mark>
-- File Extension: <mark>csv</mark>
+- neue Node erstellen, `Read/Write File from Disk` auswählen
+- Operation: `Read File from Disk`
+- File(s) Selectors: `/files/*.csv`
+- File Extension: `csv`
 
 Bsp.:
 
@@ -80,10 +80,10 @@ Bsp.:
 
 ### 3. Node (Convert binary files to Base64):
 - um das encoding der csv-Datei mit einem Python Skript ändern zu können, müssen die Daten als base64-string vorliegen
-- neue Node: <mark>Extract from file > Move file to Base64 string</mark> auswählen
-- Input Binary Field: <mark>data</mark>
-- Destination Output Field: <mark>data</mark>
-- unter Options: <mark>Keep Source > Both</mark> auswählen
+- neue Node: `Extract from file > Move file to Base64 string` auswählen
+- Input Binary Field: `data`
+- Destination Output Field: `data`
+- unter Options: `Keep Source > Both` auswählen
 
 Bsp.:
 
@@ -91,9 +91,9 @@ Bsp.:
 
 ### 4. Node (Codeblock in Python):
 - Hier wird das Python-Skript zum ändern des Encodings von Dateiname und Dateicontent eingefügt
-- neue Node: <mark>Code > Code in Python</mark> auswählen
-- als Mode <mark>Run Once For All Items</mark> auswählen
-- unter <mark>Python</mark> folgenden Code einfügen:
+- neue Node: `Code > Code in Python` auswählen
+- als Mode `Run Once For All Items` auswählen
+- unter `Python` folgenden Code einfügen:
 
 ```python
 import base64
@@ -107,7 +107,7 @@ def to_utf8_name(name):
 
 def to_unix_name(name):
     safe = unicodedata.normalize("NFC", name)
-    safe = "".join("_" if c in "/\\" or ord(c) < 32 or ord(c) <mark> 127 else c for c in safe)
+    safe = "".join("_" if c in "/\\" or ord(c) < 32 or ord(c) ` 127 else c for c in safe)
     if safe in ("", ".", ".."):
         safe = "datei"
 
@@ -144,38 +144,38 @@ Bsp.:
 ![Node: Python-Skript](./assets/python-skript.png)
 
 ### 5. Node (Convert Base64 string to csv file):
-- neue Node: <mark>Convert to file > Move Base64 string to file</mark> auswählen
-- Base64 Input Field: <mark>data</mark>
-- Put Output File in Field: <mark>data</mark>
+- neue Node: `Convert to file > Move Base64 string to file` auswählen
+- Base64 Input Field: `data`
+- Put Output File in Field: `data`
 - Options:
     - FileName: (Expression) 
     ```js
     {{ $json.fileName }}
     ```
-    - MIME Type: <mark>text/csv</mark>
+    - MIME Type: `text/csv`
 
 Bsp.:
 
 ![Node: Convert Base64 string to csv file](./assets/convert-base64-csv.png)
 
 ### 6. Node (Upload File via SSH):
-- This node uploads the utf8-encoded csv file via SSH to the Fedora Container and saves it under <mark>/files/<your-folder-name-here></mark>
-- neue Node: <mark>SSH > Upload a file</mark> auswählen
-- Credential: <mark>SSH Private Key</mark> auswählen und konfigurieren (Bleistiftsymbol):
+- This node uploads the utf8-encoded csv file via SSH to the Fedora Container and saves it under `/files/&lt;your-folder-name-here>`
+- neue Node: `SSH > Upload a file` auswählen
+- Credential: `SSH Private Key` auswählen und konfigurieren (Bleistiftsymbol):
 
-    - Host: <mark>fedora</mark>
-    - Port: <mark>22</mark>
-    - Username: <mark>n8n</mark>
-    - Private Key: <mark><copy-your-private-key-here></mark> (Private Key in Zwischenablage kopieren; Befehl von oben nutzen)
-    - Passphrase: <mark> </mark> (empty)
+    - Host: `fedora`
+    - Port: `22`
+    - Username: `n8n`
+    - Private Key: `&lt;copy-your-private-key-here>` (Private Key in Zwischenablage kopieren; Befehl von oben nutzen)
+    - Passphrase: ` ` (empty)
 
 Bsp.:
     ![SSH Private Key Account](./assets/ssh-private-key-account.png)
 
-- Resource: <mark>File</mark>
-- Operation: <mark>Upload</mark>
-- Input Binary Field: <mark>data</mark>
-- target: <mark>/files/<your-folder-name-here></mark>
+- Resource: `File`
+- Operation: `Upload`
+- Input Binary Field: `data`
+- target: `/files/<your-folder-name-here>`
 
 Bsp.:
 
@@ -189,6 +189,6 @@ Bsp.:
 
 - Eine cp1252-encoded csv-Datei unter C:\n8n_files auf dem Windows-Rechner ablegen oder eine existierende csv-Datei in dem Verzeichnis bearbeiten
 - Der Workflow startet nun automatisch
-- die Datei mit geändertem Encoding kann nun im Fedora Docker-Container unter <mark>/files/<your-folder-name-here></mark> betrachtet werden
+- die Datei mit geändertem Encoding kann nun im Fedora Docker-Container unter `/files/&lt;your-folder-name-here>` betrachtet werden
 
 Viel Spaß beim Testen!
