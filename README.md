@@ -3,6 +3,7 @@
 Dieser Workflow dient als Anleitung, um eine auf einem Windows-Rechner in cp1252-Encoding gespeicherte csv-Datei in utf8-Encoding zu transformieren und sie anschließend auf einen Linux-Fedora Container per SSH zu kopieren.
 
 Bevor es los geht: Auf dem Windows-Rechner muss ein Verzeichnis `C:/n8n_files` existieren oder angelegt werden. Falls ein anderes Verzeichnis zum Ablegen der csv-Dateien genutzt werden soll, muss Zeile 41 in der compose.yaml angepasst werden. ( `- <your-directory-here>:/files` )
+<br>
 
 ## Docker-Setup
 
@@ -39,6 +40,7 @@ docker compose exec fedora chown -R n8n:n8n /files
 ```shell
 docker compose exec fedora ls -la /files
 ```
+<br>
 
 ## n8n-Workflow erstellen
 
@@ -50,6 +52,7 @@ keine Erläterung
 
 ### 3. Worflow erstellen und bennenen:
 keine Erläuterung
+<br>
 
 ## n8n-Workflow
 
@@ -184,6 +187,7 @@ Bsp.:
 ### Workflow publishen
 - damit der Workflow automatisch startet, muss er zuerst veröffentlicht werden
 - ansonsten auf "Execute" klicken und testen
+<br>
 
 ## Testen des Workflows
 
