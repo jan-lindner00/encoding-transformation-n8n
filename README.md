@@ -195,6 +195,7 @@ Bsp.:
 ## Testen des Workflows
 
 - Eine cp1252-encoded csv-Datei unter C:\n8n_files auf dem Windows-Rechner ablegen oder eine existierende csv-Datei in dem Verzeichnis bearbeiten
+- zum Testen können auch die beiden cp1252-encoded csv-Dateien aus dem `testfiles`-Ordner genutzt werden
 - Der Workflow startet nun automatisch
 - die Datei mit geändertem Encoding kann nun im Fedora Docker-Container unter `/files/<your-folder-name-here>` betrachtet werden
 
